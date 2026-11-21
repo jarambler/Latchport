@@ -1,0 +1,164 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Latchport" Width="1200" Height="790" MinWidth="840" MinHeight="560" WindowStartupLocation="CenterScreen">
+  <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Background="{DynamicResource BarWash}" Padding="18,12">
+      <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel LastChildFill="True">
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+            <Button x:Name="ThemeSwitch" Style="{StaticResource Quiet}" Padding="9,4" AutomationProperties.Name="切换外观">
+              <StackPanel Orientation="Horizontal"><TextBlock x:Name="ThemeGlyph" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBlock Text="外观" VerticalAlignment="Center"/></StackPanel>
+            </Button>
+            <Button x:Name="NewWindow" Content="新窗口" Style="{StaticResource Quiet}" ToolTip="在新窗口登录其他账号"/>
+            <Button x:Name="Settings" Content="连接设置" Style="{StaticResource Quiet}"/>
+            <Button x:Name="Rates" Content="带宽管理" Style="{StaticResource Quiet}" Visibility="Collapsed"/>
+            <Button x:Name="Identity" Content="设备密钥" Style="{StaticResource Quiet}" Visibility="Collapsed"/>
+            <Border Width="1" Background="{DynamicResource Line}" Margin="7,5,12,5"/>
+            <Button x:Name="SessionButton" Content="重新连接" Padding="12,4"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Background="{DynamicResource BrandTile}" CornerRadius="7" Width="30" Height="30">
+              <Viewbox Margin="6"><Canvas Width="26" Height="22"><Path Fill="{DynamicResource LogoA}" Data="M0,1 L6,1 6,16 16,16 12,21 0,21 Z"/><Path Fill="{DynamicResource LogoB}" Data="M12,1 L26,1 26,21 20,21 20,6 8,6 Z"/></Canvas></Viewbox>
+            </Border>
+            <TextBlock Text="Latchport" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="20" Margin="9,0,12,0" VerticalAlignment="Center"/>
+          </StackPanel>
+        </DockPanel>
+        <Grid Grid.Row="1" Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Border Background="{DynamicResource Badge}" Padding="7,3" CornerRadius="4" Margin="0,0,9,0"><TextBlock x:Name="ModeLabel" Text="本机服务" FontSize="12" Foreground="{DynamicResource Muted}"/></Border>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock x:Name="Endpoint" Text="正在连接…" TextTrimming="CharacterEllipsis" MaxWidth="350" Style="{StaticResource Subtitle}"/>
+            <TextBlock x:Name="SessionAccount" Text="尚未登录" Margin="18,0,0,0" Style="{StaticResource Subtitle}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse x:Name="ConnectionLight" Width="6" Height="6" Fill="{DynamicResource ScrollThumb}" Margin="0,0,7,0"/>
+            <TextBlock x:Name="TlsLabel" Style="{StaticResource Subtitle}" Text="未连接"/>
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" Margin="16,14,16,2">
+      <Grid.RowDefinitions><RowDefinition Height="1.35*" MinHeight="185"/><RowDefinition Height="9"/><RowDefinition Height="*" MinHeight="165"/></Grid.RowDefinitions>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition MinWidth="245"/><ColumnDefinition Width="9"/><ColumnDefinition MinWidth="285"/></Grid.ColumnDefinitions>
+        <ContentControl Style="{StaticResource Card}">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="14,10">
+              <Button x:Name="Upload" AutomationProperties.Name="上传" Style="{StaticResource Primary}" FontWeight="SemiBold" DockPanel.Dock="Right" ToolTip="将左侧选中的文件上传到私有空间 (Ctrl+U)">
+                <StackPanel Orientation="Horizontal"><Path Data="M3,8 L13,8 M8,3 L13,8 L8,13" Width="16" Height="16"
+                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+                  <TextBlock Text="上传" Margin="7,0,0,0" VerticalAlignment="Center"/></StackPanel>
+              </Button>
+              <StackPanel Orientation="Horizontal"><Border Style="{StaticResource PaneIcon}"><TextBlock Style="{StaticResource Glyph}" Text="&#xE7F8;" HorizontalAlignment="Center"/></Border><TextBlock Text="本地文件" Style="{StaticResource Heading}" VerticalAlignment="Center"/></StackPanel>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Height="34" Margin="11,0,11,10">
+              <Button x:Name="UpFolder" DockPanel.Dock="Left" AutomationProperties.Name="上一级目录" ToolTip="上一级目录 (Alt+Up)" Width="34" Padding="7,2" Margin="0,0,5,0">
+                <Path Data="M8,13 L8,3 M3,8 L8,3 L13,8" Width="16" Height="16"
+                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+              </Button>
+              <Button x:Name="BrowseFolder" DockPanel.Dock="Right" Content="浏览" Padding="8,2" Margin="5,0,0,0"/>
+              <Button x:Name="RefreshLocal" DockPanel.Dock="Right" Content="刷新" AutomationProperties.Name="刷新本地目录" ToolTip="刷新本地目录" Padding="8,2" Margin="5,0,0,0"/>
+              <Grid>
+                <Button x:Name="PathDisplay" Style="{StaticResource PathButton}" ToolTip="点击编辑路径 (Ctrl+L)">
+                  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8B7;" Foreground="{DynamicResource FolderInk}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="PathParent" Grid.Column="1" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="PathSeparator" Grid.Column="2" Text="›" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock x:Name="PathCaption" Grid.Column="3" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="210" Text="本地目录"/>
+                  </Grid>
+                </Button>
+                <TextBox x:Name="LocalPath" Visibility="Collapsed" AutomationProperties.Name="本地路径" ToolTip="输入路径后按 Enter，Esc 返回"/>
+              </Grid>
+            </DockPanel>
+            <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="12,4">
+              <TextBlock x:Name="LocalCount" Style="{StaticResource Subtitle}"/>
+            </Border>
+            <Grid><ListView x:Name="LocalFiles" AutomationProperties.Name="本地文件" SelectionMode="Extended" AllowDrop="True">
+              <ListView.View><GridView AllowsColumnReorder="False">
+                <GridViewColumn Header="名称" CellTemplate="{StaticResource FileName}"/><GridViewColumn Header="类型" Width="66" CellTemplate="{StaticResource FileType}"/><GridViewColumn Header="大小" Width="86" CellTemplate="{StaticResource FileSize}"/>
+              </GridView></ListView.View>
+            </ListView><TextBlock x:Name="LocalLoading" Text="正在读取目录…" Style="{StaticResource Subtitle}" Padding="14,9" Background="{DynamicResource Panel}" VerticalAlignment="Top" HorizontalAlignment="Left" Visibility="Collapsed" IsHitTestVisible="False"/>
+              <TextBlock x:Name="LocalEmpty" Text="此目录为空" Style="{StaticResource Subtitle}" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed"/></Grid>
+          </DockPanel>
+        </ContentControl>
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ResizeDirection="Columns" ShowsPreview="True" KeyboardIncrement="12"/>
+        <ContentControl Grid.Column="2" Style="{StaticResource Card}">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="14,10">
+              <Button x:Name="Download" AutomationProperties.Name="下载" FontWeight="SemiBold" DockPanel.Dock="Right" ToolTip="将右侧选中的文件下载到本地目录 (Ctrl+D)">
+                <StackPanel Orientation="Horizontal"><Path Data="M13,8 L3,8 M8,3 L3,8 L8,13" Width="16" Height="16"
+                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+                  <TextBlock Text="下载" Margin="7,0,0,0" VerticalAlignment="Center"/></StackPanel>
+              </Button>
+              <StackPanel Orientation="Horizontal"><Border Style="{StaticResource PaneIcon}"><TextBlock Style="{StaticResource Glyph}" Text="&#xE753;" HorizontalAlignment="Center"/></Border><TextBlock Text="服务器文件" Style="{StaticResource Heading}" VerticalAlignment="Center"/></StackPanel>
+            </DockPanel>
+            <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="12,4">
+              <TextBlock x:Name="RemoteCount" Style="{StaticResource Subtitle}" Text="尚未登录"/>
+            </Border>
+            <Grid>
+              <DockPanel x:Name="RemotePanel" Visibility="Collapsed">
+                <DockPanel DockPanel.Dock="Top" Height="34" Margin="11,0,11,10">
+                  <Button x:Name="RefreshRemote" Content="刷新" MinWidth="62" DockPanel.Dock="Right" Padding="8,2" Margin="5,0,0,0"/>
+                  <Border Background="{DynamicResource Field}" BorderBrush="{DynamicResource ControlStroke}" CornerRadius="5" BorderThickness="1" Padding="9,4">
+                    <TextBlock x:Name="RemotePath" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+                  </Border>
+                </DockPanel>
+                <Grid><ListView x:Name="RemoteFiles" AutomationProperties.Name="服务器文件" SelectionMode="Extended" AllowDrop="True">
+                  <ListView.View><GridView AllowsColumnReorder="False">
+                    <GridViewColumn Header="名称" CellTemplate="{StaticResource FileName}"/><GridViewColumn Header="类型" Width="66" CellTemplate="{StaticResource FileType}"/><GridViewColumn Header="大小" Width="86" CellTemplate="{StaticResource FileSize}"/>
+                  </GridView></ListView.View>
+                </ListView><StackPanel x:Name="RemoteEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                  <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" HorizontalAlignment="Center" FontSize="26" Margin="0,0,0,7"/>
+                  <TextBlock Text="私有空间为空" HorizontalAlignment="Center"/>
+                  <TextBlock Style="{StaticResource Subtitle}" Text="从左侧拖入文件即可上传" Margin="0,3,0,0"/>
+                </StackPanel></Grid>
+              </DockPanel>
+              <ScrollViewer x:Name="LoginPanel" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Width="280" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12,9,12,12">
+                  <TextBlock Text="登录私有空间" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                  <TextBlock Text="账号" Style="{StaticResource Subtitle}" Margin="0,0,0,3"/><TextBox x:Name="AccountName" AutomationProperties.Name="账号" MaxLength="32"/>
+                  <TextBlock Text="密码" Style="{StaticResource Subtitle}" Margin="0,7,0,3"/><PasswordBox x:Name="Password" AutomationProperties.Name="密码" MaxLength="128" ToolTip="注册时使用 8–128 个字符"/>
+                  <Grid Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="7"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <Button x:Name="Login" Content="登录" Style="{StaticResource Primary}"/><Button Grid.Column="2" x:Name="Register" Content="注册并登录"/>
+                  </Grid>
+                  <Button x:Name="KeyLogin" Content="使用设备密钥登录" Style="{StaticResource Quiet}" Margin="0,3,0,0"/>
+                </StackPanel>
+              </ScrollViewer>
+            </Grid>
+          </DockPanel>
+        </ContentControl>
+      </Grid>
+      <GridSplitter Grid.Row="1" Height="6" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Transparent" ResizeDirection="Rows" ShowsPreview="True" KeyboardIncrement="12"/>
+      <ContentControl Grid.Row="2" Style="{StaticResource Card}">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" Margin="16,9"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="传输队列" Style="{StaticResource Heading}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <TextBlock x:Name="QueueCount" Grid.Column="1" Text="0 项" Style="{StaticResource Subtitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+              <Button x:Name="Pause" Content="暂停" Style="{StaticResource Quiet}" ToolTip="暂停选中的任务"/>
+              <Button x:Name="Resume" Content="继续 / 重试" Style="{StaticResource Quiet}"/>
+              <Button x:Name="CancelJob" Content="取消" Style="{StaticResource Quiet}"/>
+              <Border Width="1" Background="{DynamicResource Line}" Margin="5,5"/>
+              <Button x:Name="ClearDone" Content="清除已结束" Style="{StaticResource Quiet}"/>
+            </StackPanel>
+          </Grid>
+          <Grid><ListView x:Name="Jobs" AutomationProperties.Name="传输队列" SelectionMode="Single">
+            <ListView.View><GridView AllowsColumnReorder="False">
+              <GridViewColumn Header="方向" Width="82"><GridViewColumn.CellTemplate><DataTemplate><TextBlock Margin="10,0,0,0" Text="{Binding DirectionText}" Style="{StaticResource Direction}"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+              <GridViewColumn Header="文件名"><GridViewColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding Name}" Margin="10,0,4,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Hint}"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+              <GridViewColumn Header="进度" Width="145"><GridViewColumn.CellTemplate><DataTemplate>
+                <DockPanel Margin="10,0,8,0"><TextBlock Text="{Binding PercentText}" DockPanel.Dock="Right" Width="38" TextAlignment="Right" Style="{StaticResource Numeric}"/>
+                  <ProgressBar Maximum="100" Value="{Binding Percent, Mode=OneWay}" Height="5" Style="{StaticResource Progress}" BorderThickness="0" VerticalAlignment="Center">
+                    <ProgressBar.Template><ControlTemplate TargetType="ProgressBar"><Grid x:Name="PART_Track" Background="{TemplateBinding Background}"><Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="{TemplateBinding Foreground}" CornerRadius="2"/></Grid></ControlTemplate></ProgressBar.Template>
+                  </ProgressBar></DockPanel>
+              </DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+              <GridViewColumn Header="速度" Width="118"><GridViewColumn.CellTemplate><DataTemplate><TextBlock Margin="6,0,10,0" Text="{Binding SpeedText}" Style="{StaticResource Numeric}"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+              <GridViewColumn Header="状态"><GridViewColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding StatusText}" Margin="10,0,3,0" Style="{StaticResource JobStatus}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Hint}"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+            </GridView></ListView.View>
+          </ListView><TextBlock x:Name="QueueEmpty" Text="暂无传输任务" Style="{StaticResource Subtitle}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,22,0,0" IsHitTestVisible="False"/></Grid>
+        </DockPanel>
+      </ContentControl>
+    </Grid>
+    <DockPanel Grid.Row="2" Margin="19,6,19,8">
+      <TextBlock x:Name="Notice" Text="正在启动传输引擎…" Style="{StaticResource Subtitle}" TextTrimming="CharacterEllipsis" Margin="0,0,9,0"/>
+    </DockPanel>
+  </Grid>
+</Window>

@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Canvas" Color="#0B1014"/>
+  <SolidColorBrush x:Key="Panel" Color="#151C22"/>
+  <SolidColorBrush x:Key="Field" Color="#0E151B"/>
+  <SolidColorBrush x:Key="Line" Color="#2B3740"/>
+  <SolidColorBrush x:Key="Text" Color="#EAF0F3"/>
+  <SolidColorBrush x:Key="Muted" Color="#A5B4BE"/>
+  <SolidColorBrush x:Key="Accent" Color="#73DCCC"/>
+  <SolidColorBrush x:Key="PrimaryInk" Color="#082A28"/>
+  <SolidColorBrush x:Key="Control" Color="#202A32"/>
+  <SolidColorBrush x:Key="ControlStroke" Color="#3A4953"/>
+  <SolidColorBrush x:Key="Hover" Color="#25333A"/>
+  <SolidColorBrush x:Key="Focus" Color="#89E8DB"/>
+  <SolidColorBrush x:Key="Selected" Color="#1D4143"/>
+  <SolidColorBrush x:Key="Header" Color="#111A20"/>
+  <SolidColorBrush x:Key="Track" Color="#303D46"/>
+  <SolidColorBrush x:Key="ScrollThumb" Color="#53646E"/>
+  <SolidColorBrush x:Key="FileInk" Color="#9BC2D7"/>
+  <SolidColorBrush x:Key="FolderInk" Color="#DEB67C"/>
+  <SolidColorBrush x:Key="DownloadInk" Color="#99C5F9"/>
+  <SolidColorBrush x:Key="Success" Color="#97DDB7"/>
+  <SolidColorBrush x:Key="Error" Color="#FFA79C"/>
+  <SolidColorBrush x:Key="Badge" Color="#1D3033"/>
+  <SolidColorBrush x:Key="LogoA" Color="#61DECA"/>
+  <SolidColorBrush x:Key="LogoB" Color="#DCFFF8"/>
+  <LinearGradientBrush x:Key="WindowWash" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#0D191D" Offset="0"/><GradientStop Color="#0B1015" Offset="0.48"/><GradientStop Color="#080C10" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="BarWash" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#112025" Offset="0"/><GradientStop Color="#11191F" Offset="0.48"/><GradientStop Color="#0F151B" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="PanelEdge" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#3A484E" Offset="0"/><GradientStop Color="#29353D" Offset="0.48"/><GradientStop Color="#202A32" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="BrandTile" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#22443F" Offset="0"/><GradientStop Color="#1B3334" Offset="0.48"/><GradientStop Color="#172B30" Offset="1"/>
+  </LinearGradientBrush>
+  <DropShadowEffect x:Key="PanelShadow" Color="#000000" BlurRadius="15" ShadowDepth="2" Direction="270" Opacity="0.36"/>
+</ResourceDictionary>
